@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+<title>JSON</title>
+</head>
+<body>
+
+  <header>
+    <h1>JSON</h1>
+    <p>Pesquisa sobre Syntax, Values, Parse e Stringify</p>
+    <nav>
+      <a href="#syntax">Syntax</a>
+      <a href="#values">Values</a>
+      <a href="#parse">Parse</a>
+      <a href="#stringify">Stringify</a>
+      <a href="#relacao">Relação</a>
+      <a href="#fontes">Fontes</a>
+    </nav>
+  </header>
+
+  <main>
+
+  <p>JSON (JavaScript Object Notation) é um formato de texto usado para guardar e trocar dados entre programas, por exemplo entre um site e um servidor. Esta página explica quatro termos: Syntax, Values, Parse e Stringify.</p>
+
+  <h2 id="syntax">JSON Syntax</h2>
+  <p>Syntax (sintaxe) são as regras de escrita do JSON. Se uma regra não for seguida, o JSON fica inválido e dá erro.</p>
+  <ul>
+    <li>Os dados ficam em pares nome: valor.</li>
+    <li>O nome (chave) sempre vem entre aspas duplas.</li>
+    <li>Os pares são separados por vírgula (sem vírgula depois do último).</li>
+    <li>Chaves { } guardam um objeto.</li>
+    <li>Colchetes [ ] guardam um array (lista).</li>
+    <li>Não pode usar aspas simples nem comentários.</li>
+  </ul>
+
+  <p>Exemplo correto:</p>
+  <div class="codigo">
+    <code>{</code>
+    <code class="recuo1">"nome": "Ana",</code>
+    <code class="recuo1">"idade": 20,</code>
+    <code class="recuo1">"cursos": ["HTML", "CSS", "JavaScript"]</code>
+    <code>}</code>
+  </div>
+
+  <p>Exemplo errado (chave sem aspas, aspas simples e vírgula sobrando):</p>
+  <div class="codigo errado">
+    <code>{ nome: 'Ana', "idade": 20, }</code>
+  </div>
+
+  <hr>
+
+  <h2 id="values">JSON Values</h2>
+  <p>Values (valores) são os dados que ficam depois dos dois pontos. O JSON aceita só estes 6 tipos:</p>
+  <ul>
+    <li>String: texto entre aspas duplas. Exemplo: "Olá"</li>
+    <li>Number: número, sem aspas. Exemplo: 20 ou 3.5</li>
+    <li>Boolean: verdadeiro ou falso. Exemplo: true ou false</li>
+    <li>null: valor vazio. Exemplo: null</li>
+    <li>Array: lista de valores. Exemplo: [1, 2, 3]</li>
+    <li>Object: conjunto de pares nome: valor. Exemplo: {"cidade": "São Paulo"}</li>
+  </ul>
+  <p>Funções, undefined e datas (Date) não são valores válidos no JSON.</p>
+
+  <p>Exemplo com todos os tipos:</p>
+  <div class="codigo">
+    <code>{</code>
+    <code class="recuo1">"nome": "Ana",</code>
+    <code class="recuo1">"idade": 20,</code>
+    <code class="recuo1">"ativa": true,</code>
+    <code class="recuo1">"orientador": null,</code>
+    <code class="recuo1">"notas": [8.5, 9],</code>
+    <code class="recuo1">"endereco": {</code>
+    <code class="recuo2">"cidade": "São Paulo"</code>
+    <code class="recuo1">}</code>
+    <code>}</code>
+  </div>
+  <p>Neste exemplo, nome é string, idade é number, ativa é boolean, orientador é null, notas é array e endereco é object.</p>
+
+  <hr>
+
+  <h2 id="parse">JSON Parse</h2>
+  <p>JSON.parse() transforma um texto JSON em um objeto JavaScript. Quando os dados chegam de um servidor, eles chegam como texto, então precisamos do parse para conseguir usá-los.</p>
+  <div class="codigo">
+    <code>const texto = '{"nome":"Ana","idade":20}';</code>
+    <code>const obj = JSON.parse(texto);</code>
+    <code>&nbsp;</code>
+    <code>console.log(obj.nome);</code>
+    <code>console.log(obj.idade);</code>
+  </div>
+  <p>A variável texto é só um texto. Depois do JSON.parse, a variável obj é um objeto e conseguimos pegar o nome e a idade. O console mostra Ana e 20.</p>
+  <p>Se o texto estiver com a sintaxe errada, o parse gera um erro.</p>
+
+  <hr>
+
+  <h2 id="stringify">JSON Stringify</h2>
+  <p>JSON.stringify() faz o contrário: transforma um objeto JavaScript em um texto JSON. Serve para enviar dados a um servidor ou salvar no localStorage, que só guarda texto.</p>
+  <div class="codigo">
+    <code>const pessoa = { nome: "Ana", idade: 20 };</code>
+    <code>const texto = JSON.stringify(pessoa);</code>
+    <code>&nbsp;</code>
+    <code>console.log(texto);</code>
+  </div>
+  <p>A variável pessoa é um objeto. Depois do JSON.stringify, a variável texto é um texto no formato JSON: {"nome":"Ana","idade":20}</p>
+
+  <hr>
+
+  <h2 id="relacao">Como os termos se relacionam</h2>
+  <p>A sintaxe diz como escrever o JSON e os valores dizem o que pode ser colocado nele. O parse e o stringify convertem entre texto JSON e objeto JavaScript, um para cada direção:</p>
+  <ul>
+    <li>JSON.parse(): texto JSON vira objeto JavaScript.</li>
+    <li>JSON.stringify(): objeto JavaScript vira texto JSON.</li>
+  </ul>
+
+  <p>Exemplo completo:</p>
+  <div class="codigo">
+    <code>const recebido = '{"produto":"Caneta","preco":3.5}';</code>
+    <code>const dados = JSON.parse(recebido);</code>
+    <code>dados.preco = 4;</code>
+    <code>const envio = JSON.stringify(dados);</code>
+  </div>
+  <p>Primeiro o texto recebido vira objeto com o parse. Depois mudamos o preço. No final, o stringify transforma o objeto em texto de novo para enviar.</p>
+
+  <hr>
+
+  <h2 id="fontes">Fontes pesquisadas</h2>
+  <ul>
+    <li>W3Schools, JSON Syntax: <a href="https://www.w3schools.com/js/js_json_syntax.asp">https://www.w3schools.com/js/js_json_syntax.asp</a></li>
+    <li>W3Schools, JSON Data Types: <a href="https://www.w3schools.com/js/js_json_datatypes.asp">https://www.w3schools.com/js/js_json_datatypes.asp</a></li>
+    <li>W3Schools, JSON.parse(): <a href="https://www.w3schools.com/js/js_json_parse.asp">https://www.w3schools.com/js/js_json_parse.asp</a></li>
+    <li>W3Schools, JSON.stringify(): <a href="https://www.w3schools.com/js/js_json_stringify.asp">https://www.w3schools.com/js/js_json_stringify.asp</a></li>
+    <li>MDN Web Docs, JSON: <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON">https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON</a></li>
+    <li>JSON.org: <a href="https://www.json.org/json-pt.html">https://www.json.org/json-pt.html</a></li>
+  </ul>
+
+  </main>
+
+</body>
+</html>
+
